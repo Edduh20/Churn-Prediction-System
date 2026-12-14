@@ -11,6 +11,6 @@ pydantic
 mlflow
 joblib
 pyyaml
-python-dotenv
 jupyter
 pytest
+plotly
