@@ -3,7 +3,7 @@ import requests
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
-from src.prediction.predict import tier_bands
+
 API_URL = {}
 
 st.set_page_config(page_title="Churn Console", page_icon="📊", layout="wide")
@@ -60,6 +60,7 @@ def inject_css():
     )
 
 
+tier_bands = (0.15, 0.30)
 def tier_for(prob: float) -> str:
     if prob >= tier_bands[1]:
         return "High"
