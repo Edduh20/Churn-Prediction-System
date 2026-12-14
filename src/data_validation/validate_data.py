@@ -1,6 +1,5 @@
-"""Check schema, nulls, and types before processing."""
 import pandas as pd
-from src import logger
+from src.utils.logger import logger
 
 def validate(df: pd.DataFrame, required_columns: list) -> bool:
     logger.info("Running data validation...")
@@ -9,4 +8,7 @@ def validate(df: pd.DataFrame, required_columns: list) -> bool:
         logger.error(f"Missing columns: {missing}")
         return False
     logger.info(f"Null counts:\n{df.isnull().sum()}")
+
+    duplicates = df.duplicated().sum()
+    logger.info(f"Duplicate rows:\n{duplicates}")
     return True

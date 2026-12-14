@@ -1,6 +1,5 @@
-"""Load raw data from CSV, database, or API."""
 import pandas as pd
-from src import logger
+from src.utils.logger import logger
 
 def ingest_csv(file_path: str) -> pd.DataFrame:
     logger.info(f"Ingesting data from {file_path}")

@@ -1,20 +1,14 @@
-"""FastAPI app — serves model predictions."""
 from fastapi import FastAPI
-from pydantic import BaseModel
-from src import predict
+from api.routes.health import router as health_router
+from api.routes.prediction import router as prediction_router
 
-app = FastAPI(title="ML Model API", version="0.1.0")
 
-class PredictionRequest(BaseModel):
-    # Replace with your actual feature fields
-    feature1: float
-    feature2: float
+app = FastAPI(
+    title="Customer Churn Prediction API",
+    description="API for single and batch customer churn predictions",
+    version="1.0.0"
+)
 
-@app.get("/")
-def root():
-    return {"status": "ok", "message": "ML Model API is running"}
 
-@app.post("/predict")
-def predict_endpoint(request: PredictionRequest):
-    result = predict(request.dict())
-    return {"prediction": result}
+app.include_router(health_router)
+app.include_router(prediction_router)
