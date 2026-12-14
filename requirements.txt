@@ -1,3 +1,4 @@
+uvicorn[standard]
 fastapi==0.116.1
 joblib==1.5.3
 lightgbm==4.6.0
