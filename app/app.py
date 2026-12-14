@@ -4,7 +4,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-API_URL = {}
+API_URL = "https://churn-prediction-system-j7w2.onrender.com"
 
 st.set_page_config(page_title="Churn Console", page_icon="📊", layout="wide")
 
@@ -363,8 +363,6 @@ with st.sidebar:
                      **full_width):
             st.session_state.page = label
             st.rerun()
-    st.markdown('<div class="nav-label">MODEL</div>', unsafe_allow_html=True)
-    st.caption("Logistic Regression, calibrated")
 
 {"Single Customer": page_single, "Batch Upload": page_batch, "Test Data": page_tests, "How it works": page_how}[
     st.session_state.page
